@@ -5,6 +5,8 @@ Files on the left, text in the middle, PDF on the right.
 
 *Seru is Indonesian for fun. By Coretan Kaki.* | [Bahasa Indonesia](README.id.md)
 
+![The SeruTeX editor: files, LaTeX text and PDF side by side](docs/screenshot.png)
+
 ## Start
 
 1. Install Python and LaTeX: [docs/INSTALL.md](docs/INSTALL.md).

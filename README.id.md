@@ -5,6 +5,8 @@ waktu kompilasi. Berkas di kiri, tulisan di tengah, PDF di kanan.
 
 *Menulis tesis jadi lebih seru. Oleh Coretan Kaki.* | [English](README.md)
 
+![Editor SeruTeX: berkas, tulisan LaTeX, dan PDF berdampingan](docs/screenshot.png)
+
 ## Mulai
 
 1. Pasang Python dan LaTeX: [docs/INSTALL.md](docs/INSTALL.md).
