@@ -82,6 +82,17 @@ class Kit(unittest.TestCase):
         self.assertEqual((result["added"], result["removed"], len(result["changes"])), (1, 1, 1))
         self.assertIn(["del", "studies"], result["changes"][0]["parts"])
 
+    def test_windows_line_endings(self):
+        root = pj.new_project(self.dir / "a", "uk")
+        path = root / "chapters/02-literature.tex"
+        name = pj.snapshot(root)
+        path.write_bytes(tex.read(path).replace("\n", "\r\n").encode("utf-8"))
+        self.assertNotIn("\r", tex.read(path))
+        self.assertEqual(review.compare(root, name)["changes"], [])
+        path.write_bytes(tex.read(path).replace("Group studies", "Group papers").replace("\n", "\r\n").encode("utf-8"))
+        result = review.compare(root, name)
+        self.assertEqual((result["added"], result["removed"], len(result["changes"])), (1, 1, 1))
+
     def test_doi_makes_a_clean_key_and_finds_duplicates(self):
         root = pj.new_project(self.dir / "a", "uk")
         reply = " @article{Peatman_2014, title={Propagation}, volume={140}, DOI={10.1002/qj.2161}, author={Peatman, Simon C. and Matthews, Adrian J.}, year={2014} }"

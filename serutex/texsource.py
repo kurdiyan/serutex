@@ -17,11 +17,13 @@ SKIP_ENVS = ("figure", "figure*", "table", "table*", "sidewaysfigure", "sideways
 
 
 def read(path: Path) -> str:
+    """The text of a file, with Windows line endings turned into plain ones."""
     data = path.read_bytes()
     try:
-        return data.decode("utf-8-sig")
+        text = data.decode("utf-8-sig")
     except UnicodeDecodeError:
-        return data.decode("latin-1")
+        text = data.decode("latin-1")
+    return text.replace("\r\n", "\n").replace("\r", "\n")
 
 
 def strip_comments(text: str) -> str:
