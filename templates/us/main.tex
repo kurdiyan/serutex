@@ -1,0 +1,27 @@
+% Main file: only the order of pages. Your details are in info.tex,
+% your writing is in chapters/ and frontmatter/.
+\documentclass[us]{serutex}
+\addbibresource{references.bib}
+\input{info}
+
+\begin{document}
+\maketitlepage
+\makecopyrightpage
+\frontmatter
+\input{frontmatter/dedication}
+\input{frontmatter/acknowledgements}
+\input{frontmatter/abstract}
+\makelists
+
+\mainmatter
+\include{chapters/01-introduction}
+\include{chapters/02-literature}
+\include{chapters/03-methods}
+\include{chapters/04-results}
+\include{chapters/05-conclusion}
+
+\makebibliography
+
+\appendix
+\include{chapters/appendix-a}
+\end{document}

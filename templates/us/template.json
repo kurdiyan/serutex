@@ -1,0 +1,8 @@
+{
+  "name": "United States",
+  "inherits": "_english",
+  "ltex": "en-US",
+  "word_limit": 0,
+  "abstract_limit": 350,
+  "note": "US Letter, 1 inch margins, double spacing, copyright page and committee list."
+}

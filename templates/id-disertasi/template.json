@@ -1,0 +1,8 @@
+{
+  "name": "Indonesia: Disertasi (S3)",
+  "inherits": "_indonesian",
+  "ltex": "auto",
+  "word_limit": 0,
+  "abstract_limit": 800,
+  "note": "A4, margin kiri 4 cm dan lainnya 3 cm, spasi 1,5, judul BAB I. Aturan tiap kampus bisa berbeda."
+}

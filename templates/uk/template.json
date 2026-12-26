@@ -1,0 +1,8 @@
+{
+  "name": "United Kingdom (general)",
+  "inherits": "_english",
+  "ltex": "en-GB",
+  "word_limit": 80000,
+  "abstract_limit": 300,
+  "note": "A4, 40 mm left margin, one-and-a-half spacing. Limits are common values, so check your own."
+}

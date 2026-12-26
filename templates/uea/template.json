@@ -1,0 +1,10 @@
+{
+  "name": "University of East Anglia (PhD, unofficial)",
+  "inherits": "_english",
+  "ltex": "en-GB",
+  "word_limit": 100000,
+  "abstract_limit": 300,
+  "count_note": "UEA counts the bibliography as well, which this total leaves out.",
+  "source": "https://assets.uea.ac.uk/f/185167/x/a3a29441e5/postgraduate-research-award-regulations.pdf",
+  "note": "UEA's 300-word abstract, 100,000-word limit, copyright notice and required statements. UEA's regulations give no margin or font, so those are ordinary UK values."
+}

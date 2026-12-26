@@ -1,0 +1,28 @@
+\chapter{Metode Penelitian}
+\label{bab:metode}
+
+\section{Data}
+\Cref{tab:data} adalah contoh tabel. Satuan ditulis dengan \texttt{siunitx},
+misalnya \SI{25}{\kilo\metre} atau \SI{9.81}{\metre\per\second\squared}.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Contoh tabel. Judul tabel diletakkan di atas tabel.}
+  \label{tab:data}
+  \begin{tabular}{llr}
+    \toprule
+    Data & Periode & Resolusi \\
+    \midrule
+    Data A & 2001--2020 & \SI{10}{\kilo\metre} \\
+    Data B & 1991--2020 & \SI{25}{\kilo\metre} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{Metode Analisis}
+Rata-rata sampel dihitung dengan
+\begin{equation}
+  \bar{x} = \frac{1}{n}\sum_{i=1}^{n} x_i ,
+  \label{eq:rata}
+\end{equation}
+dan \cref{eq:rata} menunjukkan cara merujuk persamaan.

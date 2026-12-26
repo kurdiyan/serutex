@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="thesis-token" content="@TOKEN@">
+<title>SeruTeX</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/static/vendor/codemirror.css">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div id="home" hidden>
+  <header class="home-head">
+    <h1>SeruTeX</h1>
+    <button class="quiet lang" data-act="lang"></button>
+  </header>
+  <p id="no-latex" class="alert" hidden data-t="noLatex"></p>
+  <section>
+    <h2 data-t="yourTheses"></h2>
+    <ul id="projects"></ul>
+    <p id="no-projects" class="muted" data-t="noProjects"></p>
+  </section>
+  <div class="home-cols">
+    <form id="new-form">
+      <h2 data-t="startNew"></h2>
+      <label><span data-t="projectName"></span><input name="name" required maxlength="60" autocomplete="off"></label>
+      <label><span data-t="template"></span><select name="template"></select></label>
+      <p id="template-note" class="muted"></p>
+      <label><span data-t="fullName"></span><input name="thesisauthor" autocomplete="name"></label>
+      <label><span data-t="thesisTitle"></span><input name="thesistitle" autocomplete="off"></label>
+      <label><span data-t="university"></span><input name="university" autocomplete="organization"></label>
+      <button class="primary" data-t="create"></button>
+    </form>
+    <form id="import-form">
+      <h2 data-t="fromOverleaf"></h2>
+      <p class="muted" data-t="overleafHow"></p>
+      <label><span data-t="zipFile"></span><input type="file" name="zip" accept=".zip" required></label>
+      <label><span data-t="projectName"></span><input name="name" required maxlength="60" autocomplete="off"></label>
+      <button class="primary" data-t="import"></button>
+    </form>
+  </div>
+</div>
+
+<div id="editor" hidden>
+  <header class="bar">
+    <a href="/" class="back" data-t="allTheses"></a>
+    <strong id="project-name"></strong>
+    <span id="save-state" class="muted" role="status"></span>
+    <span class="grow"></span>
+    <button class="quiet" data-act="search" data-t="search"></button>
+    <button class="quiet" data-act="words" data-t="words"></button>
+    <button class="quiet" data-act="check" data-t="check"></button>
+    <button class="quiet" data-act="comments" data-t="comments"></button>
+    <button class="quiet" data-act="history" data-t="history"></button>
+    <button class="quiet" data-act="share" data-t="share"></button>
+    <button id="sync" class="quiet" data-act="sync" data-t="sync" hidden></button>
+    <button class="quiet lang" data-act="lang"></button>
+  </header>
+  <main id="panes">
+    <nav id="tree-pane">
+      <div class="pane-head"><span data-t="files"></span><span class="grow"></span>
+        <button class="quiet" data-act="new-file" data-t="newFile"></button>
+        <button class="quiet" data-act="upload" data-t="upload"></button>
+        <input id="upload-input" type="file" multiple hidden></div>
+      <div id="tree"></div>
+    </nav>
+    <div class="split" data-split="tree" role="separator" aria-orientation="vertical"></div>
+    <section id="source-pane">
+      <div class="pane-head">
+        <button class="quiet b" data-ins="bold" title="Ctrl+B">B</button>
+        <button class="quiet i" data-ins="italic" title="Ctrl+I">I</button>
+        <select id="insert"></select>
+        <span class="grow"></span>
+        <button class="quiet" data-act="to-pdf" data-t="showInPdf"></button>
+      </div>
+      <div id="source"></div>
+      <div id="viewer" hidden></div>
+      <div id="problems" hidden>
+        <div class="pane-head"><span id="problems-title"></span><span class="grow"></span>
+          <button class="quiet" data-act="close-problems" data-t="close"></button></div>
+        <ul id="problem-list"></ul>
+      </div>
+    </section>
+    <div class="split" data-split="pdf" role="separator" aria-orientation="vertical"></div>
+    <section id="pdf-pane">
+      <div class="pane-head">
+        <button class="primary" data-act="build" title="Ctrl+Enter" data-t="recompile"></button>
+        <select id="scope"></select>
+        <label class="tick"><input type="checkbox" id="auto"> <span data-t="auto"></span></label>
+        <button id="problem-count" class="quiet" data-act="show-problems" hidden></button>
+        <span class="grow"></span>
+        <button class="quiet" data-act="zoom-out" aria-label="Zoom out">&minus;</button>
+        <button class="quiet" data-act="zoom-in" aria-label="Zoom in">+</button>
+        <a id="pdf-open" class="quiet" target="_blank" rel="noopener" data-t="openPdf"></a>
+      </div>
+      <div id="pdf"><p id="pdf-empty" class="muted" data-t="noPdf"></p></div>
+    </section>
+  </main>
+</div>
+
+<dialog id="dialog"><form method="dialog">
+  <h2 id="dialog-title"></h2><div id="dialog-body"></div>
+  <div class="dialog-foot"><button value="cancel" class="quiet" data-t="cancel" formnovalidate></button><button value="ok" class="primary" id="dialog-ok"></button></div>
+</form></dialog>
+<div id="toast" role="alert" hidden></div>
+<script src="/static/vendor/codemirror.js"></script>
+<script type="module" src="/static/app.js"></script>
+</body>
+</html>

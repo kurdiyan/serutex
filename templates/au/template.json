@@ -1,0 +1,8 @@
+{
+  "name": "Australia",
+  "inherits": "_english",
+  "ltex": "en-AU",
+  "word_limit": 100000,
+  "abstract_limit": 500,
+  "note": "A4, one-and-a-half spacing, declaration of originality and publications statement. Limits vary by university."
+}

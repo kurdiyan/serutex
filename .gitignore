@@ -1,0 +1,6 @@
+# Theses are private: they never go into this shared repo.
+projects/
+build/
+__pycache__/
+*.pyc
+.DS_Store

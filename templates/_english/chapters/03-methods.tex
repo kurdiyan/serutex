@@ -1,0 +1,28 @@
+\chapter{Data and methods}
+\label{ch:methods}
+
+\section{Data}
+\Cref{tab:data} is an example table. Units are typed with \texttt{siunitx}, for
+example \SI{25}{\kilo\metre} or \SI{9.81}{\metre\per\second\squared}.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Example table. Captions go above tables.}
+  \label{tab:data}
+  \begin{tabular}{llr}
+    \toprule
+    Dataset & Period & Resolution \\
+    \midrule
+    Dataset A & 2001--2020 & \SI{10}{\kilo\metre} \\
+    Dataset B & 1991--2020 & \SI{25}{\kilo\metre} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{Methods}
+The sample mean is
+\begin{equation}
+  \bar{x} = \frac{1}{n}\sum_{i=1}^{n} x_i ,
+  \label{eq:mean}
+\end{equation}
+and \cref{eq:mean} shows how to refer to an equation.
